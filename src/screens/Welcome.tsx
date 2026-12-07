@@ -18,6 +18,8 @@ import { Tap } from "../components/kit";
 import { COVER_IMAGE } from "../data/tours";
 import { C, F, R } from "../theme";
 
+const NATIVE_DRIVER = Platform.OS !== "web";
+
 export function SplashScreen() {
   const { go } = useApp();
   const float = useRef(new Animated.Value(0)).current;
@@ -28,12 +30,12 @@ export function SplashScreen() {
         Animated.timing(float, {
           toValue: 1,
           duration: 1600,
-          useNativeDriver: true,
+          useNativeDriver: NATIVE_DRIVER,
         }),
         Animated.timing(float, {
           toValue: 0,
           duration: 1600,
-          useNativeDriver: true,
+          useNativeDriver: NATIVE_DRIVER,
         }),
       ]),
     );

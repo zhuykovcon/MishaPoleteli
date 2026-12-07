@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import { Animated, Platform, StyleSheet, Text, View } from "react-native";
 import { C, F } from "../theme";
 import { Icon } from "./Icon";
+
+const NATIVE_DRIVER = Platform.OS !== "web";
 
 export function SuccessOverlay({ text }: { text: string }) {
   const scale = useRef(new Animated.Value(0.8)).current;
@@ -11,14 +13,14 @@ export function SuccessOverlay({ text }: { text: string }) {
     Animated.parallel([
       Animated.spring(scale, {
         toValue: 1,
-        useNativeDriver: true,
+        useNativeDriver: NATIVE_DRIVER,
         friction: 6,
         tension: 90,
       }),
       Animated.timing(opacity, {
         toValue: 1,
         duration: 220,
-        useNativeDriver: true,
+        useNativeDriver: NATIVE_DRIVER,
       }),
     ]).start();
   }, [opacity, scale]);

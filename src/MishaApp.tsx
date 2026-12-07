@@ -9,6 +9,7 @@ import React, {
 import {
   Animated,
   BackHandler,
+  Platform,
   StyleSheet,
   View,
 } from "react-native";
@@ -47,6 +48,8 @@ import { TourScreen } from "./screens/TourDetail";
 import { FavoritesScreen, TripsScreen } from "./screens/TripsFavorites";
 import { CoverScreen, SplashScreen } from "./screens/Welcome";
 
+const NATIVE_DRIVER = Platform.OS !== "web";
+
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
 
@@ -63,7 +66,7 @@ function ScreenFade({ children }: { children: ReactNode }) {
     Animated.timing(opacity, {
       toValue: 1,
       duration: 260,
-      useNativeDriver: true,
+      useNativeDriver: NATIVE_DRIVER,
     }).start();
   }, [opacity]);
 

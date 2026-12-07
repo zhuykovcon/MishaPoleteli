@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import {
   Animated,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,6 +15,8 @@ import { Icon, type IconName } from "./Icon";
 import { Badge, Tap } from "./kit";
 import { C, F, NAV_HEIGHT, R, navShadow } from "../theme";
 import type { Screen } from "../types";
+
+const NATIVE_DRIVER = Platform.OS !== "web";
 
 const NAV_ITEMS: { screen: Screen; label: string; icon: IconName }[] = [
   { screen: "cover", label: "Главная", icon: "home" },
@@ -71,7 +74,7 @@ export function Drawer() {
     Animated.timing(anim, {
       toValue: drawer ? 1 : 0,
       duration: 280,
-      useNativeDriver: true,
+      useNativeDriver: NATIVE_DRIVER,
     }).start();
   }, [anim, drawer]);
 
@@ -201,7 +204,7 @@ export function NotificationsSheet() {
     Animated.timing(anim, {
       toValue: notifOpen ? 1 : 0,
       duration: 280,
-      useNativeDriver: true,
+      useNativeDriver: NATIVE_DRIVER,
     }).start();
   }, [anim, notifOpen]);
 
@@ -282,7 +285,7 @@ export function Toast({
     Animated.timing(anim, {
       toValue: visible ? 1 : 0,
       duration: 220,
-      useNativeDriver: true,
+      useNativeDriver: NATIVE_DRIVER,
     }).start();
   }, [anim, visible]);
 

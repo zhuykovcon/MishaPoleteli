@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
   FlatList,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -16,6 +17,8 @@ import { Icon } from "../components/Icon";
 import { Tap } from "../components/kit";
 import { REELS, type Reel } from "../data/tours";
 import { C, F } from "../theme";
+
+const NATIVE_DRIVER = Platform.OS !== "web";
 
 function ReelSlide({
   reel,
@@ -54,12 +57,12 @@ function ReelSlide({
         Animated.timing(scale, {
           toValue: 1.18,
           duration: 9000,
-          useNativeDriver: true,
+          useNativeDriver: NATIVE_DRIVER,
         }),
         Animated.timing(scale, {
           toValue: 1,
           duration: 9000,
-          useNativeDriver: true,
+          useNativeDriver: NATIVE_DRIVER,
         }),
       ]),
     );

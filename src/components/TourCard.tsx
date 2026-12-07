@@ -32,9 +32,7 @@ export function TourCard({
   const cardHeight = small ? 172 : 212;
 
   return (
-    <Tap
-      onPress={() => openTour(tour.id)}
-      accessibilityLabel={`Тур ${tour.name}`}
+    <View
       style={[
         styles.card,
         {
@@ -45,45 +43,51 @@ export function TourCard({
         style,
       ]}
     >
-      <ImageBackground
-        source={tour.img}
+      <Tap
+        onPress={() => openTour(tour.id)}
+        accessibilityLabel={`Тур ${tour.name}`}
         style={StyleSheet.absoluteFill}
-        imageStyle={{
-          borderRadius: small ? 22 : R.card,
-        }}
-      />
-      <LinearGradient
-        colors={["rgba(0,0,0,0)", "rgba(0,0,0,0)", "rgba(0,0,0,0.55)"]}
-        locations={[0, 0.35, 1]}
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        style={[
-          styles.datePill,
-          small ? { paddingVertical: 5, paddingHorizontal: 10 } : null,
-        ]}
       >
-        <Text
+        <ImageBackground
+          source={tour.img}
+          style={StyleSheet.absoluteFill}
+          imageStyle={{
+            borderRadius: small ? 22 : R.card,
+          }}
+        />
+        <LinearGradient
+          colors={["rgba(0,0,0,0)", "rgba(0,0,0,0)", "rgba(0,0,0,0.55)"]}
+          locations={[0, 0.35, 1]}
+          style={StyleSheet.absoluteFill}
+        />
+        <View
           style={[
-            styles.dateText,
-            small ? { fontSize: 10.5 } : null,
+            styles.datePill,
+            small ? { paddingVertical: 5, paddingHorizontal: 10 } : null,
           ]}
         >
-          {tour.date}
-        </Text>
-      </View>
+          <Text
+            style={[
+              styles.dateText,
+              small ? { fontSize: 10.5 } : null,
+            ]}
+          >
+            {tour.date}
+          </Text>
+        </View>
 
-      <View style={styles.nameWrap}>
-        <Text
-          style={[styles.name, small ? { fontSize: 19 } : null]}
-          numberOfLines={1}
-        >
-          {tour.name.toUpperCase()}
-        </Text>
-        <Text style={[styles.price, small ? { fontSize: 13 } : null]}>
-          {priceLabel(tour)}
-        </Text>
-      </View>
+        <View style={styles.nameWrap}>
+          <Text
+            style={[styles.name, small ? { fontSize: 19 } : null]}
+            numberOfLines={1}
+          >
+            {tour.name.toUpperCase()}
+          </Text>
+          <Text style={[styles.price, small ? { fontSize: 13 } : null]}>
+            {priceLabel(tour)}
+          </Text>
+        </View>
+      </Tap>
 
       <Tap
         onPress={() => toggleFav(tour.id)}
@@ -99,7 +103,7 @@ export function TourCard({
           filled={!!favs[tour.id]}
         />
       </Tap>
-    </Tap>
+    </View>
   );
 }
 
