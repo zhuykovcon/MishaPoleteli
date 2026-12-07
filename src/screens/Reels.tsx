@@ -195,7 +195,7 @@ function ReelSlide({
 
 export function ReelsScreen() {
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { height: windowHeight } = useWindowDimensions();
   const {
     reelsStart,
     back,
@@ -204,16 +204,20 @@ export function ReelsScreen() {
   } = useApp();
   const listRef = useRef<FlatList<Reel>>(null);
   const [index, setIndex] = useState(reelsStart);
+  // Важно: высота слайда должна быть равна реальной высоте самого FlatList,
+  // а не окна. Иначе pagination расходится по высоте окна, слайды — по своей,
+  // и к концу списка между ними появляется полоса следующего ролика.
+  const [slideHeight, setSlideHeight] = useState(windowHeight);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       listRef.current?.scrollToOffset({
-        offset: reelsStart * height,
+        offset: reelsStart * slideHeight,
         animated: false,
       });
     }, 60);
     return () => clearTimeout(timer);
-  }, [height, reelsStart]);
+  }, [slideHeight, reelsStart]);
 
   return (
     <View style={styles.screen}>
@@ -224,19 +228,27 @@ export function ReelsScreen() {
         pagingEnabled
         showsVerticalScrollIndicator={false}
         decelerationRate="fast"
+        onLayout={(event) => {
+          const nextHeight = event.nativeEvent.layout.height;
+          if (nextHeight > 0 && Math.abs(nextHeight - slideHeight) > 0.5) {
+            setSlideHeight(nextHeight);
+          }
+        }}
         getItemLayout={(_, i) => ({
-          length: height,
-          offset: height * i,
+          length: slideHeight,
+          offset: slideHeight * i,
           index: i,
         })}
         onMomentumScrollEnd={(event) => {
-          const next = Math.round(event.nativeEvent.contentOffset.y / height);
+          const next = Math.round(
+            event.nativeEvent.contentOffset.y / slideHeight,
+          );
           setIndex(next);
         }}
         renderItem={({ item, index: i }: ListRenderItemInfo<Reel>) => (
           <ReelSlide
             reel={item}
-            height={height}
+            height={slideHeight}
             active={index === i}
             paused={reelPaused}
             onTogglePause={() => setReelPaused(!reelPaused)}
