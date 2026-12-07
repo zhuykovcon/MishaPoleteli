@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
   FlatList,
+  Image,
   Platform,
   Pressable,
   StyleSheet,
@@ -90,11 +91,31 @@ function ReelSlide({
 
   return (
     <View style={{ height, width: "100%" }}>
-      <Animated.Image
-        source={reel.poster}
-        style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}
-        resizeMode="cover"
-      />
+      {/* Горизонтальные фото на портретном экране не влезают целиком.
+          Размытый фон заполняет экран, а само фото показывается полностью. */}
+      <View style={StyleSheet.absoluteFill}>
+        <Image
+          source={reel.poster}
+          style={[StyleSheet.absoluteFill, styles.fullImage]}
+          resizeMode="cover"
+          blurRadius={24}
+        />
+        <View
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: "rgba(0,0,0,0.3)" },
+          ]}
+        />
+        <Animated.Image
+          source={reel.poster}
+          style={[
+            StyleSheet.absoluteFill,
+            styles.fullImage,
+            { transform: [{ scale }] },
+          ]}
+          resizeMode="contain"
+        />
+      </View>
       <LinearGradient
         colors={[
           "rgba(0,0,0,0.42)",
@@ -239,6 +260,9 @@ export function ReelsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.black },
+  // Явно задаём размер: без этого Image/Animated.Image берёт intrinsic-размер
+  // картинки и не растягивается на портретный экран.
+  fullImage: { width: "100%", height: "100%" },
   top: {
     position: "absolute",
     left: 16,

@@ -50,7 +50,7 @@ export function TourCard({
       >
         <ImageBackground
           source={tour.img}
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, styles.fillImage]}
           imageStyle={{
             borderRadius: small ? 22 : R.card,
           }}
@@ -113,6 +113,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#dde4ee",
     justifyContent: "flex-end",
   },
+  fillImage: { width: "100%", height: "100%" },
   datePill: {
     position: "absolute",
     top: 12,

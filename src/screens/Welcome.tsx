@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   cover: { flex: 1, backgroundColor: C.black },
-  coverImage: { flex: 1 },
+  coverImage: { flex: 1, width: "100%", height: "100%" },
   brandWrap: { alignItems: "center" },
   brandBadge: {
     width: 96,
