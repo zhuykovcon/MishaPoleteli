@@ -7,7 +7,7 @@
 ## Запуск
 
 ```bash
-cd misha-mobile
+cd MishaPoleteli-main
 ./setup.sh
 ./start.sh
 ```
